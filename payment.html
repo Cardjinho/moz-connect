@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MozStore | Pagamento Seguro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f1b3a, #1a2b50);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+    }
+    .header {
+      text-align: center;
+      padding: 40px 30px 20px;
+    }
+    .logo {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00c853, #00e676);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+    .logos {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 25px 0;
+    }
+    .logo-img {
+      height: 40px;
+      filter: brightness(100%) contrast(100%);
+    }
+    .body {
+      padding: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .form-group input:focus {
+      border-color: #00c853;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.2);
+    }
+    .btn-pay {
+      background: linear-gradient(90deg, #00c853, #00e676);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-pay:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 200, 83, 0.3);
+    }
+    .icon-pay {
+      font-size: 1.3rem;
+    }
+    .loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 0;
+      display: none;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top: 3px solid #00c853;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .status {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+    }
+    .status.success {
+      background: rgba(0, 200, 83, 0.2);
+      border: 1px solid #00c853;
+      color: #00c853;
+    }
+    .status.error {
+      background: rgba(244, 67, 54, 0.2);
+      border: 1px solid #f44336;
+      color: #f44336;
+    }
+    .footer {
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="logo">MozStore</div>
+      <p class="tagline">Pague com segurança via M-Pesa ou eMola</p>
+      <div class="logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Vodacom_M-Pesa_logo.svg" alt="M-Pesa" class="logo-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Emola_logo.png" alt="eMola" class="logo-img">
+      </div>
+    </div>
+
+    <div class="body">
+      <form id="paymentForm">
+        <div class="form-group">
+          <label for="valor">Valor a Pagar (MZN)</label>
+          <input type="number" id="valor" placeholder="Ex: 100.00" step="0.01" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="numero">Número do Cliente (84/85/86/87)</label>
+          <input type="tel" id="numero" placeholder="841234567" pattern="[8][4-7][0-9]{7}" required>
+        </div>
+
+        <button type="submit" class="btn-pay">
+          <span class="icon-pay material-icons">payment</span>
+          <span>Fazer Pagamento</span>
+        </button>
+      </form>
+
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div>Enviando solicitação...</div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="footer">
+      Powered by <strong>Mozstore.vercel.app</strong> • Transações seguras
+    </div>
+  </div>
+
+  <script>
+    // 🔐 Suas credenciais
+    const TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjhiZjZmNDgwLWIyYzUtNDFiYy1hYTUzLTI5ODc5N2ViNWU2NyIsImVtYWlsIjoic2NvcnA3NDJAZ21haWwuY29tIiwiaWF0IjoxNzU0MDMxNjk3LCJleHAiOjE3NTQwMzUyOTd9.TfsUDDVRo16fCFlgs04UeXHUFJyP7738Js__69nZjlU";
+    const API_KEY = "2b363eaa3dadaa21c7e24995a81ab8179e6e318953c3b45e91f786147add188715f9a3290a91bc12e636730f517a51209f273ff94eaabbb85e73d68ad2bed86d";
+    const NOME_CARTEIRA = "mozaviator";
+    let WALLET_ID = null;
+
+    // 🔍 Buscar carteira "mozaviator"
+    async function buscarCarteira() {
+      try {
+        const res = await fetch(`https://gibrapay.online/v1/wallets?token=${TOKEN}`, {
+          method: "GET",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          const wallet = data.data.find(w => w.nome === NOME_CARTEIRA);
+          if (wallet) {
+            WALLET_ID = wallet.id;
+            console.log("✅ Carteira encontrada:", WALLET_ID);
+            return WALLET_ID;
+          } else {
+            throw new Error("Carteira 'mozaviator' não encontrada.");
+          }
+        } else {
+          throw new Error(data.message || "Erro ao buscar carteiras");
+        }
+      } catch (error) {
+        throw new Error("Falha na conexão: " + error.message);
+      }
+    }
+
+    // 💸 Enviar transferência
+    async function fazerTransferencia(valor, numero) {
+      const res = await fetch("https://gibrapay.online/v1/transfer", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "API-Key": API_KEY
+        },
+        body: JSON.stringify({
+          wallet_id: WALLET_ID,
+          amount: parseFloat(valor),
+          number_phone: numero,
+          alert_sms: {
+            api_key: "2321:rTe9Gp-bkT7xs-3maVnL-zqLkP3",
+            sender_id: "MozStore",
+            phone: "852154364",
+            phone_customer: numero,
+            message: `Pagamento de ${valor} MZN confirmado.`,
+            customer_message: `Seu pagamento de ${valor} MZN foi confirmado. Obrigado!`
+          }
+        })
+      });
+      return await res.json();
+    }
+
+    // 📝 Submissão do formulário
+    document.getElementById("paymentForm").onsubmit = async (e) => {
+      e.preventDefault();
+
+      const valor = document.getElementById("valor").value;
+      const numero = document.getElementById("numero").value;
+
+      const status = document.getElementById("status");
+      const loader = document.getElementById("loader");
+
+      // Validar número
+      if (!/^[8][4-7]\d{7}$/.test(numero)) {
+        status.innerHTML = "❌ Número inválido. Use 84, 85, 86 ou 87.";
+        status.className = "status error";
+        return;
+      }
+
+      loader.style.display = "flex";
+      status.style.display = "none";
+
+      try {
+        // Buscar carteira se necessário
+        if (!WALLET_ID) await buscarCarteira();
+
+        // Enviar transferência
+        const data = await fazerTransferencia(valor, numero);
+        loader.style.display = "none";
+
+        if (data.status === "success") {
+          status.innerHTML = `✅ Pagamento de <strong>${valor} MZN</strong> enviado com sucesso! 👩‍💻`;
+          status.className = "status success";
+          document.getElementById("paymentForm").reset();
+        } else {
+          // Erros comuns
+          if (data.message.toLowerCase().includes("saldo")) {
+            status.innerHTML = "❌ Saldo insuficiente na carteira.";
+          } else if (data.message.toLowerCase().includes("inválido") || data.message.toLowerCase().includes("número")) {
+            status.innerHTML = "❌ Número inválido ou serviço indisponível.";
+          } else if (data.message.toLowerCase().includes("falha")) {
+            status.innerHTML = "❌ Falha ao processar pagamento. Tente novamente.";
+          } else {
+            status.innerHTML = `❌ ${data.message}`;
+          }
+          status.className = "status error";
+        }
+      } catch (error) {
+        loader.style.display = "none";
+        status.innerHTML = `🚨 Erro de conexão: ${error.message}`;
+        status.className = "status error";
+      }
+    };
+  </script>
+</body>
+    </html>
